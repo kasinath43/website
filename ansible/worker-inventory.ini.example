@@ -1,0 +1,11 @@
+[worker1]
+WORKER1_IP ansible_user=ubuntu
+
+[worker2]
+WORKER2_IP ansible_user=ubuntu
+
+[worker3]
+WORKER3_IP ansible_user=ubuntu
+
+[worker4]
+WORKER4_IP ansible_user=ubuntu

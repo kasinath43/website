@@ -1,0 +1,80 @@
+---
+- name: Configure Worker 1 - Jenkins and Java
+  hosts: worker1
+  become: true
+  tasks:
+    - name: Install Java
+      apt:
+        name: openjdk-17-jdk
+        state: present
+        update_cache: yes
+
+    - name: Add Jenkins repository key
+      get_url:
+        url: https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key
+        dest: /usr/share/keyrings/jenkins-keyring.asc
+        mode: '0644'
+
+    - name: Add Jenkins repository
+      apt_repository:
+        repo: "deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/"
+        state: present
+        filename: jenkins
+
+    - name: Install Jenkins
+      apt:
+        name: jenkins
+        state: present
+        update_cache: yes
+
+    - name: Enable and start Jenkins
+      service:
+        name: jenkins
+        state: started
+        enabled: yes
+
+
+- name: Configure Worker 2 - Docker and Kubernetes
+  hosts: worker2
+  become: true
+  tasks:
+    - name: Install Docker and Kubernetes tools
+      apt:
+        name:
+          - docker.io
+          - kubelet
+          - kubeadm
+          - kubectl
+        state: present
+        update_cache: yes
+
+
+- name: Configure Worker 3 - Java, Docker and Kubernetes
+  hosts: worker3
+  become: true
+  tasks:
+    - name: Install Java, Docker and Kubernetes tools
+      apt:
+        name:
+          - openjdk-17-jdk
+          - docker.io
+          - kubelet
+          - kubeadm
+          - kubectl
+        state: present
+        update_cache: yes
+
+
+- name: Configure Worker 4 - Docker and Kubernetes
+  hosts: worker4
+  become: true
+  tasks:
+    - name: Install Docker and Kubernetes tools
+      apt:
+        name:
+          - docker.io
+          - kubelet
+          - kubeadm
+          - kubectl
+        state: present
+        update_cache: yes
