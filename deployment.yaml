@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: website
-          image: kasinath46/intellipaat-website:v1
+          image: kasinath46/intellipaat-website:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
